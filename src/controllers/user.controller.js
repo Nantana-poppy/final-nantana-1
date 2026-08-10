@@ -20,6 +20,13 @@ export async function editMeUser(req, res, next) {
     return next(createError(400, "username and password are requires"));
   }
   const hashPassword = await bcrypt.hash(password, 10);
-  await editUser(id, username, hashPassword);
-  res.status(200).json({ message: "Profile Profile updated successfully" });
+  const user = await editUser(id, username, hashPassword);
+  res.status(200).json({
+    success: true,
+    message: "Profile updated successfully",
+    user: {
+      id: user.id,
+      username: user.username,
+    },
+  });
 }
