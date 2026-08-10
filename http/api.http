@@ -61,3 +61,14 @@ Content-Type: application/json
 ###
 GET {{BASE_URL}}/doctors/me
 Authorization: Bearer {{doctorToken}}
+
+###
+PUT  {{BASE_URL}}/doctors/me
+Authorization: Bearer {{doctorToken}}
+Content-Type: application/json
+
+{
+  "username": "Doctor32490345890",
+  "password": "123456",
+  "specialization": "doctor"
+}

@@ -51,3 +51,22 @@ export const editUser = async (id, username, hashPassword) => {
   });
   return result;
 };
+
+export const editDoctor = async (
+  id,
+  username,
+  hashPassword,
+  specialization,
+) => {
+  const result = await prisma.doctor.update({
+    where: {
+      id: id,
+    },
+    data: {
+      username,
+      password: hashPassword,
+      specialization,
+    },
+  });
+  return result;
+};
