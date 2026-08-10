@@ -1,0 +1,40 @@
+import { prisma } from "../lib/prisma.js";
+
+export const findDoctorByUsername = async (username) => {
+  const user = await prisma.doctor.findFirst({
+    where: { username: username },
+  });
+  return user;
+};
+
+export const createUserDoctor = async (
+  username,
+  hashPassword,
+  specialization,
+) => {
+  const newUser = await prisma.doctor.create({
+    data: {
+      username,
+      password: hashPassword,
+      specialization,
+    },
+  });
+  return newUser;
+};
+
+export const findUserByUsername = async (username) => {
+  const user = await prisma.user.findFirst({
+    where: { username: username },
+  });
+  return user;
+};
+
+export const createUser = async (username, hashPassword) => {
+  const newUser = await prisma.user.create({
+    data: {
+      username,
+      password: hashPassword,
+    },
+  });
+  return newUser;
+};
